@@ -1,18 +1,14 @@
-
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
     <nav className="w-full bg-white shadow-sm">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
+      <div className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between">
         {/* CareerPilot Logo */}
-        <div className="text-2xl font-bold text-indigo-700">
-          CareerPilot
-        </div>
+        <div className="text-2xl font-bold text-indigo-700">CareerPilot</div>
 
         {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 text-slate-600">
+        <div className="order-3 flex w-full items-center justify-center gap-6 py-3 text-sm text-slate-600 md:order-none md:w-auto md:py-0 md:text-base">
           <Link to="/">Home</Link>
           <a href="#features">Features</a>
           <a href="#how-it-works">How It Works</a>
@@ -34,10 +30,9 @@ function Navbar() {
             Get Started
           </Link>
         </div>
-
       </div>
     </nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
