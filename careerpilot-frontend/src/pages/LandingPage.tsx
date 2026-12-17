@@ -161,6 +161,27 @@ function LandingPage() {
             </div>
           </div>
         </section>
+
+        {/* Call To Action Section */}
+        <section className="bg-slate-50 px-6 py-20">
+          <div className="mx-auto max-w-5xl rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-700 px-8 py-14 text-center shadow-lg md:px-16">
+            <h2 className="text-3xl font-bold text-white md:text-4xl">
+              Ready to Take the Next Step in Your Career?
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-indigo-100">
+              Let CareerPilot help you prepare smarter, build confidence, and
+              achieve your career goals.
+            </p>
+
+            <button
+              type="button"
+              className="mt-8 rounded-lg bg-white px-8 py-3 font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+            >
+              Get Started Free
+            </button>
+          </div>
+        </section>
       </main>
 
       <Footer />
