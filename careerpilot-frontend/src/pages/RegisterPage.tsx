@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, CheckCircle2, Circle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,15 +41,41 @@ function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // 3. Initialize React Hook Form
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
 
+  // Watch the password field as the user types
+  const passwordValue = watch("password", "");
+
+  // Check each password requirement
+  const passwordRequirements = [
+    {
+      label: "At least 8 characters",
+      met: passwordValue.length >= 8,
+    },
+    {
+      label: "One uppercase letter (A-Z)",
+      met: /[A-Z]/.test(passwordValue),
+    },
+    {
+      label: "One lowercase letter (a-z)",
+      met: /[a-z]/.test(passwordValue),
+    },
+    {
+      label: "One number (0-9)",
+      met: /[0-9]/.test(passwordValue),
+    },
+    {
+      label: "One special character (@, #, $)",
+      met: /[^A-Za-z0-9]/.test(passwordValue),
+    },
+  ];
   // 4. Handle valid form submission
   const onSubmit = () => {
     alert(
@@ -158,6 +184,36 @@ function RegisterPage() {
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
+            </div>
+
+            {/* Live Password Requirements */}
+            <div className="mt-3 rounded-lg bg-slate-50 p-3">
+              <p className="mb-2 text-sm font-medium text-slate-700">
+                Password must contain:
+              </p>
+
+              <div className="space-y-2">
+                {passwordRequirements.map((requirement) => (
+                  <div
+                    key={requirement.label}
+                    className="flex items-center gap-2"
+                  >
+                    {requirement.met ? (
+                      <CheckCircle2 size={16} className="text-green-600" />
+                    ) : (
+                      <Circle size={16} className="text-slate-400" />
+                    )}
+
+                    <span
+                      className={`text-xs ${
+                        requirement.met ? "text-green-600" : "text-slate-500"
+                      }`}
+                    >
+                      {requirement.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {errors.password && (
